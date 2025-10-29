@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: publish-subscribe-mq
+  # datasource 是配置数据源
+  datasource:
+    url: jdbc:sqlite:./data/meta.db
+    username:
+    password:
+    driver-class-name: org.sqlite.JDBC
+    #表示 mybatis 从哪儿获取 xml 文件，xml文件的位置
+mybatis:
+  mapper-locations: classpath:mapper/**Mapper.xml
+    #配置驼峰自动转换
+  configuration:
+    map-underscore-to-camel-case: true

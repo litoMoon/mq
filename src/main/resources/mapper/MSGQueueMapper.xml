@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.publishsubscribemq.mqserver.mapper.MSGQueueMapper">
+    <update id="createExchangeTable">
+        create table if not exists exchange(
+            name varchar(50) primary key,
+            type int,
+            durable boolean,
+            auto_delete boolean,
+            arguments varchar(50)
+        )
+    </update>
+    <update id="createMSGQueueTable">
+        create table if not exists queue(
+            name varchar(50) primary key,
+            durable boolean,
+            auto_delete boolean,
+            exclusive boolean,
+            arguments varchar(50)
+        )
+    </update>
+    <update id="createBindingTable">
+        create table if not exists binding(
+            exchange_name varchar(50),
+            queue_name varchar(50),
+            binding_key varchar(50)
+        )
+    </update>
+
+    <insert id="insertInfoToExchange" parameterType="com.example.publishsubscribemq.mqserver.core.Exchange">
+        insert into exchange values(
+            #{name},#{type},#{durable},#{autoDelete},#{arguments}
+        )
+    </insert>
+    <select id="selectAllInfoFromExchange" resultType="com.example.publishsubscribemq.mqserver.core.Exchange">
+        select * from exchange
+    </select>
+    <delete id="deleteInfoFromExchange" parameterType="java.lang.String">
+        delete from exchange where name=#{name}
+    </delete>
+
+    <insert id="insertInfoToMSGQueue" parameterType="com.example.publishsubscribemq.mqserver.core.MSGQueue">
+        insert into queue values(
+            #{name},#{durable},#{autoDelete},#{exclusive},#{arguments}
+        )
+    </insert>
+    <select id="selectAllInfoFromMSGQueue" resultType="com.example.publishsubscribemq.mqserver.core.MSGQueue">
+        select * from queue
+    </select>
+    <delete id="deleteInfoFromMSGQueue" parameterType="java.lang.String">
+        delete from queue where name=#{name}
+    </delete>
+
+
+    <insert id="insertInfoToBinding" parameterType="com.example.publishsubscribemq.mqserver.core.Binding">
+        insert into binding values(
+             #{exchangeName},#{queueName},#{bindingKey}
+        )
+    </insert>
+    <select id="selectAllInfoFromBinding" resultType="com.example.publishsubscribemq.mqserver.core.Binding">
+        select * from binding
+    </select>
+    <delete id="deleteInfoFromBinding" parameterType="com.example.publishsubscribemq.mqserver.core.Binding">
+        delete from binding where exchange_name=#{exchangeName} and queue_name=#{queueName}
+    </delete>
+</mapper>
